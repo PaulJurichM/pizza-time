@@ -1,4 +1,4 @@
-import { reactive, computed } from 'vue'
+import { reactive, computed, ref, watch } from 'vue'
 
 // Общее состояние приложения: корзина
 export const store = reactive({
@@ -41,4 +41,26 @@ export function removeFromCart(id) {
 
 export function clearCart() {
   store.cart = []
+}
+
+// Тема оформления: берём сохранённую, иначе — как в системе
+function getInitialTheme() {
+  const saved = localStorage.getItem('theme')
+  if (saved === 'light' || saved === 'dark') return saved
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+}
+
+export const theme = ref(getInitialTheme())
+
+watch(
+  theme,
+  (value) => {
+    document.documentElement.dataset.theme = value
+    localStorage.setItem('theme', value)
+  },
+  { immediate: true }
+)
+
+export function toggleTheme() {
+  theme.value = theme.value === 'dark' ? 'light' : 'dark'
 }

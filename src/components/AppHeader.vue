@@ -2,16 +2,26 @@
   <header class="header">
     <div class="container header__inner">
       <div class="logo">🍕 Pizza Time</div>
-      <button class="cart-btn" type="button" @click="$emit('open-cart')">
-        🛒 Корзина
-        <span class="cart-btn__count">{{ cartCount }}</span>
-      </button>
+      <div class="header__actions">
+        <button
+          class="theme-btn"
+          type="button"
+          :title="theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'"
+          @click="toggleTheme"
+        >
+          {{ theme === 'dark' ? '☀️' : '🌙' }}
+        </button>
+        <button class="cart-btn" type="button" @click="$emit('open-cart')">
+          🛒 Корзина
+          <span class="cart-btn__count">{{ cartCount }}</span>
+        </button>
+      </div>
     </div>
   </header>
 </template>
 
 <script setup>
-import { cartCount } from '../store.js'
+import { cartCount, theme, toggleTheme } from '../store.js'
 
 defineEmits(['open-cart'])
 </script>
@@ -21,8 +31,8 @@ defineEmits(['open-cart'])
   position: sticky;
   top: 0;
   z-index: 10;
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  background: var(--surface);
+  box-shadow: var(--shadow);
 }
 
 .header__inner {
@@ -30,6 +40,26 @@ defineEmits(['open-cart'])
   justify-content: space-between;
   align-items: center;
   height: 72px;
+}
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.theme-btn {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.theme-btn:hover {
+  border-color: var(--accent);
 }
 
 .logo {

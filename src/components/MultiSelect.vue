@@ -76,7 +76,7 @@ onUnmounted(() => document.removeEventListener('click', onClickOutside))
   gap: 10px;
   text-align: left;
   cursor: pointer;
-  background: #fff;
+  background: var(--surface);
 }
 
 .multi__head--empty {
@@ -98,7 +98,7 @@ onUnmounted(() => document.removeEventListener('click', onClickOutside))
   overflow-y: auto;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
@@ -111,7 +111,7 @@ onUnmounted(() => document.removeEventListener('click', onClickOutside))
 }
 
 .multi__option:hover {
-  background: #fff4ee;
+  background: var(--hover-bg);
 }
 
 .multi__price {

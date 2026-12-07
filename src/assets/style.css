@@ -5,6 +5,27 @@
   --text-light: #777;
   --border: #e3e3e3;
   --bg: #faf7f4;
+  --surface: #fff;
+  --hover-bg: #fff4ee;
+  --text-muted: #555;
+  --hero-bg: linear-gradient(120deg, #ffe3cf, #fff3e8);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  --disabled: #ccc;
+}
+
+/* Тёмная тема */
+[data-theme='dark'] {
+  --text: #eee;
+  --text-light: #a0a0a0;
+  --border: #3a3a3a;
+  --bg: #161616;
+  --surface: #242424;
+  --hover-bg: #33281f;
+  --text-muted: #c4c4c4;
+  --hero-bg: linear-gradient(120deg, #3b2314, #2a1d14);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  --disabled: #555;
+  color-scheme: dark;
 }
 
 * {
@@ -17,6 +38,7 @@ body {
   font-family: 'Segoe UI', Arial, sans-serif;
   color: var(--text);
   background: var(--bg);
+  transition: background 0.3s, color 0.3s;
 }
 
 .container {
@@ -43,7 +65,7 @@ body {
 }
 
 .btn:disabled {
-  background: #ccc;
+  background: var(--disabled);
   cursor: not-allowed;
 }
 
@@ -67,7 +89,7 @@ body {
   margin: 32px 0 40px;
   padding: 40px 48px;
   border-radius: 20px;
-  background: linear-gradient(120deg, #ffe3cf, #fff3e8);
+  background: var(--hero-bg);
 }
 
 .hero__title {
@@ -78,7 +100,7 @@ body {
 .hero__text {
   margin: 0;
   font-size: 18px;
-  color: #555;
+  color: var(--text-muted);
 }
 
 .section-title {
@@ -126,7 +148,7 @@ body {
   font-size: 15px;
   font-family: inherit;
   color: var(--text);
-  background: #fff;
+  background: var(--surface);
   outline: none;
 }
 

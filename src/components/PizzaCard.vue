@@ -40,8 +40,8 @@ function onAdd() {
   flex-direction: column;
   padding: 20px;
   border-radius: 16px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  background: var(--surface);
+  box-shadow: var(--shadow);
   transition: transform 0.2s, box-shadow 0.2s;
 }
 

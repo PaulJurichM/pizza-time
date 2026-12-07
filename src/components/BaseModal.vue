@@ -53,7 +53,7 @@ onUnmounted(() => {
   overflow-y: auto;
   padding: 32px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .modal__window--wide {

@@ -114,7 +114,7 @@ defineEmits(['checkout'])
   height: 30px;
   border: 1px solid var(--border);
   border-radius: 50%;
-  background: #fff;
+  background: var(--surface);
   font-size: 18px;
   cursor: pointer;
 }
