@@ -1,0 +1,44 @@
+import { reactive, computed } from 'vue'
+
+// Общее состояние приложения: корзина
+export const store = reactive({
+  cart: []
+})
+
+// Количество пицц в корзине (с учётом количества каждой)
+export const cartCount = computed(() =>
+  store.cart.reduce((sum, item) => sum + item.quantity, 0)
+)
+
+export const cartTotal = computed(() =>
+  store.cart.reduce((sum, item) => sum + item.price * item.quantity, 0)
+)
+
+export function addToCart(pizza) {
+  const existing = store.cart.find((item) => item.id === pizza.id)
+  if (existing) {
+    existing.quantity++
+  } else {
+    store.cart.push({ ...pizza, quantity: 1 })
+  }
+}
+
+export function increaseQuantity(id) {
+  const item = store.cart.find((item) => item.id === id)
+  if (item) item.quantity++
+}
+
+export function decreaseQuantity(id) {
+  const item = store.cart.find((item) => item.id === id)
+  if (!item) return
+  item.quantity--
+  if (item.quantity === 0) removeFromCart(id)
+}
+
+export function removeFromCart(id) {
+  store.cart = store.cart.filter((item) => item.id !== id)
+}
+
+export function clearCart() {
+  store.cart = []
+}

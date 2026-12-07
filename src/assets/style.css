@@ -1,0 +1,147 @@
+:root {
+  --accent: #ff6b1a;
+  --accent-dark: #e85a0c;
+  --text: #222;
+  --text-light: #777;
+  --border: #e3e3e3;
+  --bg: #faf7f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 1000px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+/* Кнопки */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 24px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+}
+
+.btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.btn--big {
+  padding: 16px 32px;
+  font-size: 18px;
+}
+
+.btn--wide {
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+}
+
+/* Первый экран */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 40px;
+  margin: 32px 0 40px;
+  padding: 40px 48px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #ffe3cf, #fff3e8);
+}
+
+.hero__title {
+  margin: 0 0 12px;
+  font-size: 38px;
+}
+
+.hero__text {
+  margin: 0;
+  font-size: 18px;
+  color: #555;
+}
+
+.section-title {
+  margin: 0 0 24px;
+  font-size: 30px;
+}
+
+/* Сетка меню: 3 колонки на 1000px, 4 на широких экранах */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 60px;
+}
+
+@media (min-width: 1300px) {
+  .menu {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.footer {
+  padding: 24px 0;
+  background: #222;
+  color: #aaa;
+  font-size: 14px;
+}
+
+/* Поля форм (используются в нескольких компонентах) */
+.field {
+  margin-bottom: 18px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field__input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  outline: none;
+}
+
+.field__input:focus {
+  border-color: var(--accent);
+}
+
+.field__input--error {
+  border-color: #e74c3c;
+}
+
+.field__error {
+  display: block;
+  min-height: 16px;
+  margin-top: 4px;
+  font-size: 13px;
+  color: #e74c3c;
+}
